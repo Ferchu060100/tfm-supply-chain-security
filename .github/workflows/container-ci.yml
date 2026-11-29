@@ -11,6 +11,12 @@ on:
       - main
 
   workflow_dispatch:
+    inputs:
+      skip_slsa_provenance:
+        description: "Omitir SLSA únicamente para la prueba negativa N2"
+        required: false
+        type: boolean
+        default: false
 
 # Permisos mínimos por defecto
 permissions:
@@ -108,14 +114,18 @@ jobs:
 
           push: true
 
+          # Desactivar provenance BuildKit exclusivamente durante N2.
+          provenance: ${{ inputs.skip_slsa_provenance == true && 'false' || '' }}
+
           tags: |
-            ghcr.io/ferchu060100/tfm-supply-chain-security:sha-${{ github.sha }}
-            ghcr.io/ferchu060100/tfm-supply-chain-security:latest
+            ${{ inputs.skip_slsa_provenance == true && format('ghcr.io/ferchu060100/tfm-supply-chain-security:n2-no-slsa-{0}', github.run_id) || format('ghcr.io/ferchu060100/tfm-supply-chain-security:sha-{0}', github.sha) }}
+            ${{ inputs.skip_slsa_provenance != true && 'ghcr.io/ferchu060100/tfm-supply-chain-security:latest' || '' }}
 
           labels: |
             org.opencontainers.image.source=https://github.com/Ferchu060100/tfm-supply-chain-security
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.title=tfm-supply-chain-security
+            io.github.ferchu060100.tfm.test-case=${{ inputs.skip_slsa_provenance == true && format('n2-no-slsa-{0}', github.run_id) || 'none' }}
 
           cache-from: type=gha
           cache-to: type=gha,mode=max
@@ -202,6 +212,7 @@ jobs:
 
       - name: Generate SLSA provenance attestation
         id: provenance
+        if: ${{ inputs.skip_slsa_provenance != true }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-name: ghcr.io/ferchu060100/tfm-supply-chain-security
