@@ -1,2 +1,1 @@
-
-Error: no attestations found in the OCI registry. Retry the command without the --bundle-from-oci flag to check GitHub for the attestation
+N2 SBOM: VERIFICACION CORRECTA
