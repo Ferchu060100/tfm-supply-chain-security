@@ -1,4 +1,4 @@
-========================================
+﻿========================================
 TFM - SOFTWARE SUPPLY CHAIN SECURITY
 FASE 5 - VERIFICACION DE ATESTACIONES
 ========================================
@@ -55,5 +55,5 @@ Sigstore
 INTEGRIDAD DE LAS EVIDENCIAS
 ----------------------------------------
 
-ec542b12f3c8e520258eaa78aed0e14d75aef760c25bfb171c7f24b98385bea6  docs/evidencias/fase-05/04-provenance-verification.json
-1717d817b0885bc031ead3a6bda40158f102e0cb63d1e9c448c0a57d31e7e5ce  docs/evidencias/fase-05/05-sbom-attestation-verification.json
+ec542b12f3c8e520258eaa78aed0e14d75aef760c25bfb171c7f24b98385bea6  docs/evidencias/fase-05/04-verificacion-provenance-slsa.json
+1717d817b0885bc031ead3a6bda40158f102e0cb63d1e9c448c0a57d31e7e5ce  docs/evidencias/fase-05/05-verificacion-atestacion-sbom.json
