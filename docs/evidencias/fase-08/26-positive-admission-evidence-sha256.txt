@@ -1,0 +1,8 @@
+663846db2b1de9b43eb648f18d291e4923bc67899685b3dcead7454af834befa  docs/evidencias/fase-08/05-positive-admission.yaml
+fd770e7f8b3dc1e67d368a67e0af977d986b867fb65225f1406bdb50b4007999  docs/evidencias/fase-08/05-positive-admission-rerun.txt
+add657a8924b272c1b1788fd69406ddd14316f7495f79ae7c3e525a0aeef9160  docs/evidencias/fase-08/22-positive-cosign-verification.txt
+e49c612bbcdb5b917a758c56e22fb31aff7842524f70f46b3de6685aec8c6b25  docs/evidencias/fase-08/23-positive-slsa-verification.json
+98af19c69a5179ffa6aca4f7d742570c1ce7dc51a566ce83ec77d792c5877074  docs/evidencias/fase-08/23-positive-slsa-verification.txt
+8ba8b54ed18937f82c2a6abb65e5e92211e2d3436025ef485769fa477410e3f9  docs/evidencias/fase-08/24-positive-sbom-verification.json
+33433af14a672ded079f31cf4ae9c68ffacc4000cac12775409a5e1f6dfb7ce7  docs/evidencias/fase-08/24-positive-sbom-verification.txt
+ea957b0704001ad5c24fd5f4ad599f4064f065fbe4f00674b9ffb8953411200f  docs/evidencias/fase-08/25-positive-admission-verification-summary.txt

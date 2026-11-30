@@ -1,0 +1,11 @@
+FASE 8 - VERIFICACION POSITIVA SBOM
+====================================
+Imagen: ghcr.io/ferchu060100/tfm-supply-chain-security
+Digest: sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c
+Predicado: https://cyclonedx.org/bom
+Resultado CLI: EXIT CODE 0
+Validacion del predicado: CORRECTA
+Validacion del digest subject: CORRECTA
+Atestaciones verificadas: 1
+JSON asociado: 24-positive-sbom-verification.json
+RESULTADO: VERIFICACION SBOM SUPERADA

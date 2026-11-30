@@ -1,0 +1,8 @@
+5f815cd4e48a70cf885ab99a1f1428bcd5e64fcd638b2fad562b59a7fd59bfc0  docs/evidencias/fase-08/09-n2-image-manifest-inspect.txt
+b1c0cc5535073a5cb1e095adf70eb73a960f04d07c45d6b3173cf0c06bbec556  docs/evidencias/fase-08/10-n2-no-slsa-verification.txt
+7adfca8f48d56db3f2e39ba90630628a9d1160bfc2a27864873573b2befdee73  docs/evidencias/fase-08/11-n2-cosign-verification.txt
+77cc11088966811cd9da5ca5c49802c81f978de2a5f6d9c8201efaf54da37958  docs/evidencias/fase-08/12-n2-sbom-verification.txt
+9c916de32299a8651d5d9f93c4786c762572e65f99a3b295ff17d39e7c73aed7  docs/evidencias/fase-08/12-n2-sbom-verification-oci.json
+9c916de32299a8651d5d9f93c4786c762572e65f99a3b295ff17d39e7c73aed7  docs/evidencias/fase-08/12-n2-sbom-verification-github.json
+b7de9cd0d6d5676c65c78e78a7a042220e3a3f77c7a777a6d802c82d38ff2f4a  docs/evidencias/fase-08/13-n2-negative-no-slsa.txt
+66e50f4cae15fcaf4c35be09ea6649d60f14a2a25fd3b7b3d772cf29f64cf82d  docs/evidencias/fase-08/13-n2-negative-no-slsa.yaml

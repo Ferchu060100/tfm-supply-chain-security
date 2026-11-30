@@ -1,0 +1,11 @@
+FASE 8 - VERIFICACION POSITIVA SLSA
+====================================
+Imagen: ghcr.io/ferchu060100/tfm-supply-chain-security
+Digest: sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c
+Predicado: https://slsa.dev/provenance/v1
+Resultado CLI: EXIT CODE 0
+Validacion del predicado: CORRECTA
+Validacion del digest subject: CORRECTA
+Atestaciones verificadas: 1
+JSON asociado: 23-positive-slsa-verification.json
+RESULTADO: VERIFICACION SLSA SUPERADA
