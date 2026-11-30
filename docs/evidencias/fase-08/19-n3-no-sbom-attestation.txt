@@ -1,0 +1,3 @@
+
+Error: no attestations found with predicate type: https://cyclonedx.org/bom
+N3 SUPERADA: NO EXISTE ATESTACION SBOM VALIDA.

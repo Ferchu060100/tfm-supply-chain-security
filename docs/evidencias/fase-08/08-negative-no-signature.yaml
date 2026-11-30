@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: unsigned-image-admission-test
+  namespace: supply-chain-demo
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  containers:
+    - name: app
+      image: ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:d1938ffe26fa973e0ee0527f056a603c82eb33985b6fb167de64c88a24ac39f7
+      imagePullPolicy: IfNotPresent
+      command: ["/bin/sh", "-c", "sleep 3600"]

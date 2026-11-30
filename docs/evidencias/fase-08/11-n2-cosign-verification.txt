@@ -1,0 +1,8 @@
+
+Verification for ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:2b9af59c0937ce49b2153d642352bf3f3bea0105a89446050b94bfac47624e7a --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+
+[{"critical":{"identity":{"docker-reference":"ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:2b9af59c0937ce49b2153d642352bf3f3bea0105a89446050b94bfac47624e7a"},"image":{"docker-manifest-digest":"sha256:2b9af59c0937ce49b2153d642352bf3f3bea0105a89446050b94bfac47624e7a"},"type":"https://cyclonedx.org/bom"},"optional":{}}]

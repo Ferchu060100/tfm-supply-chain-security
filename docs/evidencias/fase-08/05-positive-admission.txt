@@ -1,0 +1,11 @@
+========================================
+FASE 8 - PRUEBA POSITIVA DE ADMISION
+========================================
+Error from server (BadRequest): error when creating "docs/evidencias/fase-08/05-positive-admission.yaml": admission webhook "policy.sigstore.dev" denied the request: validation failed: failed policy: tfm-require-cosign-signature: spec.containers[0].image
+ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:906896b46b429b2566b207aebdc4e9999966af127eb096c0f3423d0a8908f485 signature keyless validation failed for authority github-actions-keyless-signature for ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:906896b46b429b2566b207aebdc4e9999966af127eb096c0f3423d0a8908f485: no signatures found
+
+===== ESTADO DEL POD =====
+Error from server (NotFound): pods "signed-image-admission-test" not found
+
+===== EVENTOS DEL POD =====
+Error from server (NotFound): pods "signed-image-admission-test" not found

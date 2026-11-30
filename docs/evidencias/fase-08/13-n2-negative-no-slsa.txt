@@ -1,0 +1,20 @@
+==========================================
+FASE 8 - N2 RECHAZO POR AUSENCIA DE SLSA
+==========================================
+
+===== INTENTO DE ADMISION =====
+Error from server (BadRequest): error when creating "docs/evidencias/fase-08/13-n2-negative-no-slsa.yaml": admission webhook "policy.sigstore.dev" denied the request: validation failed: failed policy: tfm-require-slsa-provenance: spec.containers[0].image
+ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:2b9af59c0937ce49b2153d642352bf3f3bea0105a89446050b94bfac47624e7a no matching attestations with type https://slsa.dev/provenance/v1, checked the following predicateTypes: "https://cyclonedx.org/bom"
+
+KUBECTL APPLY EXIT CODE: 1
+
+===== COMPROBACION DEL POD =====
+Error from server (NotFound): pods "n2-missing-slsa-admission-test" not found
+
+KUBECTL GET EXIT CODE: 1
+
+==========================================
+N2 SUPERADA
+IMAGEN RECHAZADA POR AUSENCIA DE SLSA
+COSIGN Y SBOM ACEPTADOS
+==========================================

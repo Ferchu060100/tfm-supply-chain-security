@@ -1,0 +1,230 @@
+==========================================
+FASE 8 - DIAGNOSTICO PREVIO
+==========================================
+
+===== ESTADO DEL NODO =====
+NAME                             STATUS   ROLES           AGE   VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                      CONTAINER-RUNTIME
+tfm-supply-chain-control-plane   Ready    control-plane   36h   v1.34.11   172.19.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.54.1-microsoft-standard-WSL2   containerd://2.3.4
+
+===== ESTADO DEL POD =====
+NAME                          READY   STATUS    RESTARTS   AGE   IP       NODE                             NOMINATED NODE   READINESS GATES
+signed-image-admission-test   0/1     Unknown   0          34h   <none>   tfm-supply-chain-control-plane   <none>           <none>
+
+===== DESCRIPCION DEL POD =====
+Name:             signed-image-admission-test
+Namespace:        supply-chain-demo
+Priority:         0
+Service Account:  default
+Node:             tfm-supply-chain-control-plane/172.19.0.2
+Start Time:       Sat, 28 Nov 2026 00:39:14 -0500
+Labels:           <none>
+Annotations:      <none>
+Status:           Failed
+IP:               
+IPs:              <none>
+Containers:
+  app:
+    Container ID:  containerd://43a9da1e6b71d4f05c6452c32a8c4d7b7f63c898db28aa3d3177b71565a6601e
+    Image:         ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c
+    Image ID:      ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      /bin/sh
+      -c
+      sleep 3600
+    State:          Terminated
+      Reason:       Unknown
+      Exit Code:    255
+      Started:      Sat, 28 Nov 2026 00:39:24 -0500
+      Finished:     Sun, 29 Nov 2026 11:03:41 -0500
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-b54r7 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-b54r7:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason       Age   From               Message
+  ----     ------       ----  ----               -------
+  Normal   Scheduled    34h   default-scheduler  Successfully assigned supply-chain-demo/signed-image-admission-test to tfm-supply-chain-control-plane
+  Normal   Pulling      34h   kubelet            Pulling image "ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c"
+  Normal   Pulled       34h   kubelet            Successfully pulled image "ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c" in 9.335s (9.335s including waiting). Image size: 56455777 bytes.
+  Normal   Created      34h   kubelet            Created container: app
+  Normal   Started      34h   kubelet            Started container app
+  Warning  FailedMount  26m   kubelet            MountVolume.SetUp failed for volume "kube-api-access-b54r7" : object "supply-chain-demo"/"kube-root-ca.crt" not registered
+
+===== YAML DEL POD =====
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{},"name":"signed-image-admission-test","namespace":"supply-chain-demo"},"spec":{"containers":[{"command":["/bin/sh","-c","sleep 3600"],"image":"ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c","imagePullPolicy":"IfNotPresent","name":"app"}],"restartPolicy":"Never"}}
+  creationTimestamp: "2026-11-28T05:39:09Z"
+  generation: 1
+  name: signed-image-admission-test
+  namespace: supply-chain-demo
+  resourceVersion: "17441"
+  uid: 7ad5a133-d15c-4b5d-9b6c-6837bf53d946
+spec:
+  containers:
+  - command:
+    - /bin/sh
+    - -c
+    - sleep 3600
+    image: ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c
+    imagePullPolicy: IfNotPresent
+    name: app
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-b54r7
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: tfm-supply-chain-control-plane
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Never
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: kube-api-access-b54r7
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-11-29T16:03:48Z"
+    observedGeneration: 1
+    status: "False"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-11-28T05:39:14Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-11-29T16:03:48Z"
+    observedGeneration: 1
+    reason: PodFailed
+    status: "False"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-11-29T16:03:48Z"
+    observedGeneration: 1
+    reason: PodFailed
+    status: "False"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-11-28T05:39:14Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://43a9da1e6b71d4f05c6452c32a8c4d7b7f63c898db28aa3d3177b71565a6601e
+    image: sha256:80f1e88e8b5214c9865eca0c78d4b96ef30f1362592e321b0beba11d7001bd1a
+    imageID: ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c
+    lastState: {}
+    name: app
+    ready: false
+    resources: {}
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: containerd://43a9da1e6b71d4f05c6452c32a8c4d7b7f63c898db28aa3d3177b71565a6601e
+        exitCode: 255
+        finishedAt: "2026-11-29T16:03:41Z"
+        reason: Unknown
+        startedAt: "2026-11-28T05:39:24Z"
+    user:
+      linux:
+        gid: 10001
+        supplementalGroups:
+        - 10001
+        uid: 10001
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-b54r7
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 172.19.0.2
+  hostIPs:
+  - ip: 172.19.0.2
+  observedGeneration: 1
+  phase: Failed
+  qosClass: BestEffort
+  startTime: "2026-11-28T05:39:14Z"
+
+===== EVENTOS DEL NAMESPACE =====
+LAST SEEN   TYPE      REASON        OBJECT                            MESSAGE
+34h         Normal    Scheduled     pod/signed-image-admission-test   Successfully assigned supply-chain-demo/signed-image-admission-test to tfm-supply-chain-control-plane
+34h         Normal    Pulling       pod/signed-image-admission-test   Pulling image "ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c"
+34h         Normal    Pulled        pod/signed-image-admission-test   Successfully pulled image "ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c" in 9.335s (9.335s including waiting). Image size: 56455777 bytes.
+34h         Normal    Created       pod/signed-image-admission-test   Created container: app
+34h         Normal    Started       pod/signed-image-admission-test   Started container app
+26m         Warning   FailedMount   pod/signed-image-admission-test   MountVolume.SetUp failed for volume "kube-api-access-b54r7" : object "supply-chain-demo"/"kube-root-ca.crt" not registered
+
+===== PODS DE TODO EL CLUSTER =====
+NAMESPACE            NAME                                                     READY   STATUS    RESTARTS      AGE   IP           NODE                             NOMINATED NODE   READINESS GATES
+cosign-system        policy-controller-webhook-6dd4754f8-2gp5d                1/1     Running   1 (26m ago)   36h   10.244.0.5   tfm-supply-chain-control-plane   <none>           <none>
+kube-system          coredns-66bc5c9577-8jc22                                 1/1     Running   1 (26m ago)   36h   10.244.0.2   tfm-supply-chain-control-plane   <none>           <none>
+kube-system          coredns-66bc5c9577-wvjv9                                 1/1     Running   1 (26m ago)   36h   10.244.0.4   tfm-supply-chain-control-plane   <none>           <none>
+kube-system          etcd-tfm-supply-chain-control-plane                      1/1     Running   1 (26m ago)   36h   172.19.0.2   tfm-supply-chain-control-plane   <none>           <none>
+kube-system          kindnet-p5945                                            1/1     Running   1 (26m ago)   36h   172.19.0.2   tfm-supply-chain-control-plane   <none>           <none>
+kube-system          kube-apiserver-tfm-supply-chain-control-plane            1/1     Running   1 (26m ago)   36h   172.19.0.2   tfm-supply-chain-control-plane   <none>           <none>
+kube-system          kube-controller-manager-tfm-supply-chain-control-plane   1/1     Running   1 (26m ago)   36h   172.19.0.2   tfm-supply-chain-control-plane   <none>           <none>
+kube-system          kube-proxy-2q2nc                                         1/1     Running   1 (26m ago)   36h   172.19.0.2   tfm-supply-chain-control-plane   <none>           <none>
+kube-system          kube-scheduler-tfm-supply-chain-control-plane            1/1     Running   1 (26m ago)   36h   172.19.0.2   tfm-supply-chain-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-57f858859-zhjms                   1/1     Running   2 (25m ago)   36h   10.244.0.3   tfm-supply-chain-control-plane   <none>           <none>
+supply-chain-demo    signed-image-admission-test                              0/1     Unknown   0             34h   <none>       tfm-supply-chain-control-plane   <none>           <none>
+
+===== FIN DEL DIAGNOSTICO =====

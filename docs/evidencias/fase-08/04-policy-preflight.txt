@@ -1,0 +1,151 @@
+===== NAMESPACE DE PRUEBAS =====
+namespace/supply-chain-demo not labeled
+NAME                STATUS   AGE   LABELS
+supply-chain-demo   Active   24m   kubernetes.io/metadata.name=supply-chain-demo,policy.sigstore.dev/include=true
+
+===== CONFIGURACION POLICY CONTROLLER =====
+allow
+
+===== POLITICAS REGISTRADAS =====
+NAME                           AGE
+tfm-require-cosign-signature   23m
+tfm-require-cyclonedx-sbom     23m
+tfm-require-slsa-provenance    23m
+
+===== DETALLE DE LAS POLITICAS =====
+apiVersion: v1
+items:
+- apiVersion: policy.sigstore.dev/v1beta1
+  kind: ClusterImagePolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policy.sigstore.dev/v1beta1","kind":"ClusterImagePolicy","metadata":{"annotations":{},"name":"tfm-require-cosign-signature"},"spec":{"authorities":[{"ctlog":{"url":"https://rekor.sigstore.dev"},"keyless":{"identities":[{"issuer":"https://token.actions.githubusercontent.com","subject":"https://github.com/Ferchu060100/tfm-supply-chain-security/.github/workflows/container-ci.yml@refs/heads/main"}],"url":"https://fulcio.sigstore.dev"},"name":"github-actions-keyless-signature"}],"images":[{"glob":"ghcr.io/ferchu060100/tfm-supply-chain-security**"}]}}
+    creationTimestamp: "2026-11-28T04:18:51Z"
+    finalizers:
+    - clusterimagepolicies.policy.sigstore.dev
+    generation: 1
+    name: tfm-require-cosign-signature
+    resourceVersion: "4234"
+    uid: 8d598f26-5464-482e-a57d-3832fc9abff2
+  spec:
+    authorities:
+    - ctlog:
+        url: https://rekor.sigstore.dev
+      keyless:
+        identities:
+        - issuer: https://token.actions.githubusercontent.com
+          subject: https://github.com/Ferchu060100/tfm-supply-chain-security/.github/workflows/container-ci.yml@refs/heads/main
+        url: https://fulcio.sigstore.dev
+      name: github-actions-keyless-signature
+    images:
+    - glob: ghcr.io/ferchu060100/tfm-supply-chain-security**
+    mode: enforce
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: ConfigMapUpdated
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: KeysInlined
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: PoliciesInlined
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: Ready
+    observedGeneration: 1
+- apiVersion: policy.sigstore.dev/v1beta1
+  kind: ClusterImagePolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policy.sigstore.dev/v1beta1","kind":"ClusterImagePolicy","metadata":{"annotations":{},"name":"tfm-require-cyclonedx-sbom"},"spec":{"authorities":[{"attestations":[{"name":"require-cyclonedx-sbom","predicateType":"https://cyclonedx.org/bom"}],"ctlog":{"url":"https://rekor.sigstore.dev"},"keyless":{"identities":[{"issuer":"https://token.actions.githubusercontent.com","subject":"https://github.com/Ferchu060100/tfm-supply-chain-security/.github/workflows/container-ci.yml@refs/heads/main"}],"url":"https://fulcio.sigstore.dev"},"name":"github-actions-cyclonedx","signatureFormat":"bundle"}],"images":[{"glob":"ghcr.io/ferchu060100/tfm-supply-chain-security**"}]}}
+    creationTimestamp: "2026-11-28T04:18:51Z"
+    finalizers:
+    - clusterimagepolicies.policy.sigstore.dev
+    generation: 1
+    name: tfm-require-cyclonedx-sbom
+    resourceVersion: "4241"
+    uid: dcf9a5d6-cd0b-4e84-8fea-6fcfc6f3ddd3
+  spec:
+    authorities:
+    - attestations:
+      - name: require-cyclonedx-sbom
+        predicateType: https://cyclonedx.org/bom
+      ctlog:
+        url: https://rekor.sigstore.dev
+      keyless:
+        identities:
+        - issuer: https://token.actions.githubusercontent.com
+          subject: https://github.com/Ferchu060100/tfm-supply-chain-security/.github/workflows/container-ci.yml@refs/heads/main
+        url: https://fulcio.sigstore.dev
+      name: github-actions-cyclonedx
+      signatureFormat: bundle
+    images:
+    - glob: ghcr.io/ferchu060100/tfm-supply-chain-security**
+    mode: enforce
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: ConfigMapUpdated
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: KeysInlined
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: PoliciesInlined
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: Ready
+    observedGeneration: 1
+- apiVersion: policy.sigstore.dev/v1beta1
+  kind: ClusterImagePolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"policy.sigstore.dev/v1beta1","kind":"ClusterImagePolicy","metadata":{"annotations":{},"name":"tfm-require-slsa-provenance"},"spec":{"authorities":[{"attestations":[{"name":"require-slsa-provenance","predicateType":"https://slsa.dev/provenance/v1"}],"ctlog":{"url":"https://rekor.sigstore.dev"},"keyless":{"identities":[{"issuer":"https://token.actions.githubusercontent.com","subject":"https://github.com/Ferchu060100/tfm-supply-chain-security/.github/workflows/container-ci.yml@refs/heads/main"}],"url":"https://fulcio.sigstore.dev"},"name":"github-actions-slsa","signatureFormat":"bundle"}],"images":[{"glob":"ghcr.io/ferchu060100/tfm-supply-chain-security**"}]}}
+    creationTimestamp: "2026-11-28T04:18:51Z"
+    finalizers:
+    - clusterimagepolicies.policy.sigstore.dev
+    generation: 1
+    name: tfm-require-slsa-provenance
+    resourceVersion: "4235"
+    uid: ad13b205-bf63-4669-b067-4fc667322b4b
+  spec:
+    authorities:
+    - attestations:
+      - name: require-slsa-provenance
+        predicateType: https://slsa.dev/provenance/v1
+      ctlog:
+        url: https://rekor.sigstore.dev
+      keyless:
+        identities:
+        - issuer: https://token.actions.githubusercontent.com
+          subject: https://github.com/Ferchu060100/tfm-supply-chain-security/.github/workflows/container-ci.yml@refs/heads/main
+        url: https://fulcio.sigstore.dev
+      name: github-actions-slsa
+      signatureFormat: bundle
+    images:
+    - glob: ghcr.io/ferchu060100/tfm-supply-chain-security**
+    mode: enforce
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: ConfigMapUpdated
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: KeysInlined
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: PoliciesInlined
+    - lastTransitionTime: "2026-11-28T04:18:51Z"
+      status: "True"
+      type: Ready
+    observedGeneration: 1
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: signed-image-admission-test
+  namespace: supply-chain-demo
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  containers:
+    - name: app
+      image: ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c
+      imagePullPolicy: IfNotPresent
+      command: ["/bin/sh", "-c", "sleep 3600"]

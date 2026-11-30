@@ -1,0 +1,64 @@
+==========================================
+FASE 8 - PRUEBA POSITIVA DE ADMISION
+==========================================
+
+===== APLICACION DEL MANIFIESTO =====
+pod/signed-image-admission-test created
+
+===== ESPERANDO POD READY =====
+pod/signed-image-admission-test condition met
+RESULTADO: POD READY
+
+===== ESTADO FINAL =====
+NAME                          READY   STATUS    RESTARTS   AGE   IP           NODE                             NOMINATED NODE   READINESS GATES
+signed-image-admission-test   1/1     Running   0          5s    10.244.0.6   tfm-supply-chain-control-plane   <none>           <none>
+
+===== EVENTOS =====
+Name:             signed-image-admission-test
+Namespace:        supply-chain-demo
+Priority:         0
+Service Account:  default
+Node:             tfm-supply-chain-control-plane/172.19.0.2
+Start Time:       Sun, 29 Nov 2026 11:35:02 -0500
+Labels:           <none>
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.6
+IPs:
+  IP:  10.244.0.6
+Containers:
+  app:
+    Container ID:  containerd://bd3fc4c6f9dc4cb3fac048da3fd19108f2092c8709b7e61ca8738fe45b650c7d
+    Image:         ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c
+    Image ID:      ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      /bin/sh
+      -c
+      sleep 3600
+    State:          Running
+      Started:      Sun, 29 Nov 2026 11:35:03 -0500
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:         <none>
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:                      <none>
+QoS Class:                    BestEffort
+Node-Selectors:               <none>
+Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  1s    default-scheduler  Successfully assigned supply-chain-demo/signed-image-admission-test to tfm-supply-chain-control-plane
+  Normal  Pulled     0s    kubelet            Container image "ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:fcfb40537b53c74862a6b1e5f485b642ffc5c470559c57ec7846ee5b5f33fb0c" already present on machine
+  Normal  Created    0s    kubelet            Created container: app
+  Normal  Started    0s    kubelet            Started container app

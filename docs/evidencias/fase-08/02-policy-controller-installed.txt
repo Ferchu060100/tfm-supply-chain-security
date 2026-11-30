@@ -1,0 +1,45 @@
+========================================
+FASE 8 - INSTALACION POLICY CONTROLLER
+========================================
+Release "policy-controller" has been upgraded. Happy Helming!
+NAME: policy-controller
+LAST DEPLOYED: Fri Nov 27 23:12:20 2026
+NAMESPACE: cosign-system
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+
+===== HELM STATUS =====
+NAME: policy-controller
+LAST DEPLOYED: Fri Nov 27 23:12:20 2026
+NAMESPACE: cosign-system
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+
+===== DEPLOYMENTS Y PODS =====
+deployment.apps/policy-controller-webhook condition met
+NAME                                        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS                  IMAGES                                                                                                                         SELECTOR
+deployment.apps/policy-controller-webhook   1/1     1            1           9m40s   policy-controller-webhook   ghcr.io/sigstore/policy-controller/policy-controller@sha256:0a5806a61e0482e56153ae2ce6f6707846ffe0f9e3cd4be58655fbf88b874a3c   app.kubernetes.io/instance=policy-controller,app.kubernetes.io/name=policy-controller,control-plane=policy-controller-webhook
+
+NAME                                            READY   STATUS    RESTARTS   AGE     IP           NODE                             NOMINATED NODE   READINESS GATES
+pod/policy-controller-webhook-6dd4754f8-2gp5d   1/1     Running   0          9m40s   10.244.0.5   tfm-supply-chain-control-plane   <none>           <none>
+
+NAME                                        TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/policy-controller-webhook-metrics   ClusterIP   10.96.221.223   <none>        9090/TCP   9m40s   app.kubernetes.io/instance=policy-controller,app.kubernetes.io/name=policy-controller,control-plane=policy-controller-webhook
+service/webhook                             ClusterIP   10.96.7.234     <none>        443/TCP    9m40s   app.kubernetes.io/instance=policy-controller,app.kubernetes.io/name=policy-controller,control-plane=policy-controller-webhook
+
+===== CRD SIGSTORE =====
+clusterimagepolicies.policy.sigstore.dev   2026-11-28T04:02:41Z
+trustroots.policy.sigstore.dev             2026-11-28T04:02:41Z
+
+===== WEBHOOKS DE ADMISION =====
+NAME                                                                                                     WEBHOOKS   AGE
+validatingwebhookconfiguration.admissionregistration.k8s.io/policy.sigstore.dev                          1          9m40s
+validatingwebhookconfiguration.admissionregistration.k8s.io/validating.clusterimagepolicy.sigstore.dev   1          9m40s
+
+NAME                                                                                                   WEBHOOKS   AGE
+mutatingwebhookconfiguration.admissionregistration.k8s.io/defaulting.clusterimagepolicy.sigstore.dev   1          9m40s
+mutatingwebhookconfiguration.admissionregistration.k8s.io/policy.sigstore.dev                          1          9m40s
+
+===== INSTALACION COMPLETADA =====

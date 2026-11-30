@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: n2-missing-slsa-admission-test
+  namespace: supply-chain-demo
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  containers:
+    - name: app
+      image: ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:2b9af59c0937ce49b2153d642352bf3f3bea0105a89446050b94bfac47624e7a
+      imagePullPolicy: IfNotPresent
+      command: ["/bin/sh", "-c", "sleep 3600"]

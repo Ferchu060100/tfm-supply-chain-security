@@ -1,0 +1,59 @@
+
+apiVersion: policy.sigstore.dev/v1beta1
+kind: ClusterImagePolicy
+metadata:
+  name: tfm-require-cosign-signature
+spec:
+  images:
+    - glob: "ghcr.io/ferchu060100/tfm-supply-chain-security**"
+  authorities:
+    - name: github-actions-keyless-signature
+      keyless:
+        url: https://fulcio.sigstore.dev
+        identities:
+          - issuer: https://token.actions.githubusercontent.com
+            subject: https://github.com/Ferchu060100/tfm-supply-chain-security/.github/workflows/container-ci.yml@refs/heads/main
+      ctlog:
+        url: https://rekor.sigstore.dev
+---
+apiVersion: policy.sigstore.dev/v1beta1
+kind: ClusterImagePolicy
+metadata:
+  name: tfm-require-slsa-provenance
+spec:
+  images:
+    - glob: "ghcr.io/ferchu060100/tfm-supply-chain-security**"
+  authorities:
+    - name: github-actions-slsa
+      signatureFormat: bundle
+      keyless:
+        url: https://fulcio.sigstore.dev
+        identities:
+          - issuer: https://token.actions.githubusercontent.com
+            subject: https://github.com/Ferchu060100/tfm-supply-chain-security/.github/workflows/container-ci.yml@refs/heads/main
+      ctlog:
+        url: https://rekor.sigstore.dev
+      attestations:
+        - name: require-slsa-provenance
+          predicateType: https://slsa.dev/provenance/v1
+---
+apiVersion: policy.sigstore.dev/v1beta1
+kind: ClusterImagePolicy
+metadata:
+  name: tfm-require-cyclonedx-sbom
+spec:
+  images:
+    - glob: "ghcr.io/ferchu060100/tfm-supply-chain-security**"
+  authorities:
+    - name: github-actions-cyclonedx
+      signatureFormat: bundle
+      keyless:
+        url: https://fulcio.sigstore.dev
+        identities:
+          - issuer: https://token.actions.githubusercontent.com
+            subject: https://github.com/Ferchu060100/tfm-supply-chain-security/.github/workflows/container-ci.yml@refs/heads/main
+      ctlog:
+        url: https://rekor.sigstore.dev
+      attestations:
+        - name: require-cyclonedx-sbom
+          predicateType: https://cyclonedx.org/bom

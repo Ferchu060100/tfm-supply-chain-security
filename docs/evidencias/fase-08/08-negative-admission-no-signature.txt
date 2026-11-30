@@ -1,0 +1,21 @@
+==========================================
+FASE 8 - N1 RECHAZO DE IMAGEN SIN FIRMA
+==========================================
+
+===== APLICACION DEL MANIFIESTO =====
+Error from server (BadRequest): error when creating "docs/evidencias/fase-08/08-negative-no-signature.yaml": admission webhook "policy.sigstore.dev" denied the request: validation failed: failed policy: tfm-require-cosign-signature: spec.containers[0].image
+ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:d1938ffe26fa973e0ee0527f056a603c82eb33985b6fb167de64c88a24ac39f7 signature keyless validation failed for authority github-actions-keyless-signature for ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:d1938ffe26fa973e0ee0527f056a603c82eb33985b6fb167de64c88a24ac39f7: no signatures found
+failed policy: tfm-require-cyclonedx-sbom: spec.containers[0].image
+ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:d1938ffe26fa973e0ee0527f056a603c82eb33985b6fb167de64c88a24ac39f7 attestation keyless validation failed for authority github-actions-cyclonedx for ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:d1938ffe26fa973e0ee0527f056a603c82eb33985b6fb167de64c88a24ac39f7: no valid bundles exist in registry
+failed policy: tfm-require-slsa-provenance: spec.containers[0].image
+ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:d1938ffe26fa973e0ee0527f056a603c82eb33985b6fb167de64c88a24ac39f7 attestation keyless validation failed for authority github-actions-slsa for ghcr.io/ferchu060100/tfm-supply-chain-security@sha256:d1938ffe26fa973e0ee0527f056a603c82eb33985b6fb167de64c88a24ac39f7: no valid bundles exist in registry
+
+KUBECTL APPLY EXIT CODE: 1
+
+===== COMPROBACION DEL POD =====
+Error from server (NotFound): pods "unsigned-image-admission-test" not found
+
+KUBECTL GET EXIT CODE: 1
+
+RESULTADO: PRUEBA NEGATIVA SUPERADA
+La imagen sin firma fue rechazada.

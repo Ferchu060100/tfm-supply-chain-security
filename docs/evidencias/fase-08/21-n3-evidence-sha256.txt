@@ -1,0 +1,5 @@
+d3a7190fa905b397c9347efdea1df6c6a9d1c4489dc69b024bca5fdbb3cd01c7  docs/evidencias/fase-08/17-n3-cosign-verification.txt
+01f7cdfa00fe5cf723d118b08c2189c23ed4de906cb4672cd7ed20314823172b  docs/evidencias/fase-08/18-n3-slsa-verification.json
+8a35b8f98fa5c8d90cca599d69e2d197bde643ec3422504e097a49a666bf0ea4  docs/evidencias/fase-08/19-n3-no-sbom-attestation.txt
+52e6b576743fadfd16ce7fe5c28e03ca1d76380fd5b7c05113f4562cdeb675cc  docs/evidencias/fase-08/20-n3-negative-no-sbom.yaml
+1e2fbb1294f9be350e92c2d10ce1aee84582cf327f6fb2a37eb9a102bda46290  docs/evidencias/fase-08/20-n3-negative-admission.txt
